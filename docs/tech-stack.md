@@ -17,8 +17,6 @@ Frontend application with React/Vite/TypeScript with this tech stack:
 - Shadcn/ui
 - Lucide icons
 - Zod
-- Axios
-- Argon2
 - Normalization with NFC
 - 
 
