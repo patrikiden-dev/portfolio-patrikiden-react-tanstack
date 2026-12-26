@@ -29,6 +29,6 @@ dist-ssr
 .tanstack
 .wrangler
 .dev.vars*
-worker-configuration.d.ts
+.cloudflare
 test-results
 playwright-report

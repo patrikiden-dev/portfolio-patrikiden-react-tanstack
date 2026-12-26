@@ -4,7 +4,6 @@ import {
     redirect,
 } from '@tanstack/react-router'
 
-import { authClient } from '@/lib/auth/auth-client'
 import { DashboardHeader, DashboardSidebar } from '@/features/dashboard'
 
 function AdminLayout() {
@@ -25,6 +24,8 @@ function AdminLayout() {
 
 export const Route = createFileRoute('/admin')({
     beforeLoad: async () => {
+        const { authClient } = await import('@/lib/auth/auth-client')
+
         // Check Neon Auth session
         const { data } = await authClient.getSession()
 

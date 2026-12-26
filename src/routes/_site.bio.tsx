@@ -1,9 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/_site/bio')({
-  component: RouteComponent,
-})
+function BioPage() {
+    return (
+        <section className="py-16">
+            <h1 className="text-4xl font-bold">Bio</h1>
 
-function RouteComponent() {
-  return <div>Hello "/_site/bio"!</div>
+            <p className="mt-4 text-muted-foreground">Coming soon.</p>
+        </section>
+    )
 }
+
+export const Route = createFileRoute('/_site/bio')({
+    component: BioPage,
+})
