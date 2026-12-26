@@ -24,3 +24,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated
+.tanstack
+.wrangler
+.dev.vars*
+worker-configuration.d.ts
+test-results
+playwright-report
