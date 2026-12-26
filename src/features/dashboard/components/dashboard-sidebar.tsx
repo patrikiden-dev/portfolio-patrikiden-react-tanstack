@@ -4,7 +4,6 @@ import {
     LayoutDashboard,
     FolderKanban,
     FileText,
-    Users,
 } from 'lucide-react'
 
 const navigation = [
@@ -22,11 +21,6 @@ const navigation = [
         label: 'Blog',
         to: '/admin/blog',
         icon: FileText,
-    },
-    {
-        label: 'Users',
-        to: '/admin/users',
-        icon: Users,
     },
 ] as const
 

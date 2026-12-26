@@ -21,7 +21,6 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
-import { Route as AdminUsersRouteImport } from './routes/admin.users'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -82,11 +81,6 @@ const AdminProjectsRoute = AdminProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminUsersRoute = AdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AdminRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -99,7 +93,6 @@ export interface FileRoutesByFullPath {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/projects': typeof AdminProjectsRoute
-  '/admin/users': typeof AdminUsersRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -111,7 +104,6 @@ export interface FileRoutesByTo {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/projects': typeof AdminProjectsRoute
-  '/admin/users': typeof AdminUsersRoute
   '/': typeof SiteIndexRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -127,7 +119,6 @@ export interface FileRoutesById {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/projects': typeof AdminProjectsRoute
-  '/admin/users': typeof AdminUsersRoute
   '/_site/': typeof SiteIndexRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -144,7 +135,6 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/dashboard'
     | '/admin/projects'
-    | '/admin/users'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -156,7 +146,6 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/dashboard'
     | '/admin/projects'
-    | '/admin/users'
     | '/'
     | '/admin'
   id:
@@ -171,7 +160,6 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/dashboard'
     | '/admin/projects'
-    | '/admin/users'
     | '/_site/'
     | '/admin/'
   fileRoutesById: FileRoutesById
@@ -268,13 +256,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProjectsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/users': {
-      id: '/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AdminUsersRouteImport
-      parentRoute: typeof AdminRoute
-    }
   }
 }
 
@@ -300,7 +281,6 @@ interface AdminRouteChildren {
   AdminBlogRoute: typeof AdminBlogRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminProjectsRoute: typeof AdminProjectsRoute
-  AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -308,7 +288,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminBlogRoute: AdminBlogRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminProjectsRoute: AdminProjectsRoute,
-  AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

@@ -1,6 +1,8 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 
+import { requireLocalDev } from '@/lib/require-local-dev'
+
 function LoginPage() {
     const navigate = useNavigate()
 
@@ -87,5 +89,6 @@ function LoginPage() {
 }
 
 export const Route = createFileRoute('/login')({
+    beforeLoad: requireLocalDev,
     component: LoginPage,
 })

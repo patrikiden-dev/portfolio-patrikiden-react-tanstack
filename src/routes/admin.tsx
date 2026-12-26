@@ -1,10 +1,7 @@
-import {
-    createFileRoute,
-    Outlet,
-    redirect,
-} from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 import { DashboardHeader, DashboardSidebar } from '@/features/dashboard'
+import { requireLocalDev } from '@/lib/require-local-dev'
 
 function AdminLayout() {
     return (
@@ -23,38 +20,6 @@ function AdminLayout() {
 }
 
 export const Route = createFileRoute('/admin')({
-    beforeLoad: async () => {
-        const { authClient } = await import('@/lib/auth/auth-client')
-
-        // Check Neon Auth session
-        const { data } = await authClient.getSession()
-
-        if (!data?.user) {
-            throw redirect({
-                to: '/login',
-            })
-        }
-
-        // Verify admin permissions using your backend
-        // The backend must independently verify the Neon session.
-        const response = await fetch('/api/admin/me', {
-            credentials: 'include',
-        })
-
-        if (!response.ok) {
-            throw redirect({
-                to: '/',
-            })
-        }
-
-        const admin = await response.json()
-
-        if (!admin.isAdmin) {
-            throw redirect({
-                to: '/',
-            })
-        }
-    },
-
+    beforeLoad: requireLocalDev,
     component: AdminLayout,
 })
