@@ -14,6 +14,9 @@ function LoginPage() {
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
 
+        // Lets production builds drop the auth client until step 2 adds real sign-in.
+        if (!import.meta.env.DEV) return
+
         setError(null)
         setIsLoading(true)
 
