@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { authClient } from '@/lib/auth/auth-client'
+import { requireLocalDev } from '@/lib/require-local-dev'
 
 function LoginPage() {
     const navigate = useNavigate()
@@ -14,10 +14,16 @@ function LoginPage() {
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
 
+        // Lets production builds drop the auth client until step 2 adds real sign-in.
+        if (!import.meta.env.DEV) return
+
         setError(null)
         setIsLoading(true)
 
         try {
+            // Loaded on demand: the auth package cannot be imported while a Worker starts.
+            const { authClient } = await import('@/lib/auth/auth-client')
+
             await authClient.signIn.email({
                 email,
                 password,
@@ -86,5 +92,6 @@ function LoginPage() {
 }
 
 export const Route = createFileRoute('/login')({
+    beforeLoad: requireLocalDev,
     component: LoginPage,
 })

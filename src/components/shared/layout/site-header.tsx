@@ -52,7 +52,7 @@ export function SiteHeader() {
                                 {item.label}
                             </Link>
                         ))}
-
+                        {/* Light/Dark Mode Switcher */}
                         <ThemeToggle />
                     </nav>
 
@@ -65,37 +65,3 @@ export function SiteHeader() {
         </header>
     )
 }
-/*
-        <header  className="border-b">
-            <SiteContainer>
-                <div className="flex h-16 items-center justify-between">
-
-<Link to="/" className="text-xl font-bold font-mono">
-    <span className="text-primary">patrik</span>
-    <span className="text-foreground">iden</span>
-</Link>
-
-
-<nav className="flex items-center gap-6 text-sm">
-    {navigation.map((item) => (
-        <Link
-            key={item.to}
-            to={item.to}
-            activeOptions={{ exact: true }}
-            activeProps={{
-                className: 'text-foreground underline decoration-primary decoration-2 underline-offset-20',
-            }}
-            inactiveProps={{
-                className: 'text-muted-foreground hover:text-foreground',
-            }}
-        >
-            {item.label}
-        </Link>
-    ))}
-    <ThemeToggle />
-</nav>
-
-</div>
-</SiteContainer>
-</header>
- */

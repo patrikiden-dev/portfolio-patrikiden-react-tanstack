@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import eslintConfigPrettier from "eslint-config-prettier";
 
 export default defineConfig([
-  globalIgnores(["dist", "src/routeTree.gen.ts"]),
+  globalIgnores(["dist", ".wrangler", ".cloudflare", "test-results", "playwright-report", "src/routeTree.gen.ts"]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
