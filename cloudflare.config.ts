@@ -6,7 +6,8 @@ export default defineConfig({
     name: "portfolio",
     compatibilityDate: "2026-12-17",
     entrypoint,
-    workersDev: true,
+    domains: ["patrikiden.se"],
+    workersDev: false,
     observability: { enabled: true },
   },
 });
