@@ -183,7 +183,7 @@ R2 buckets.
 ## Dependencies
 
 - **Add:** TanStack Start, Form, Markdown and Highlight; Drizzle; Neon serverless driver;
-  CodeMirror; Cloudflare Vite plugin and Wrangler; Vitest and Playwright
+  CodeMirror; Cloudflare Vite plugin v2 and the `cf` CLI; Vitest and Playwright
 - **Remove:** Axios
 - **Do not add:** Argon2, Cloudinary, Helmet
 

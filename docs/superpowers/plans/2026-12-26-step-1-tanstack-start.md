@@ -8,6 +8,11 @@
 
 **Tech Stack:** React 19, Vite 8, TanStack Start, Cloudflare Vite plugin, Wrangler, Playwright, pnpm
 
+> **Changed during implementation:** Cloudflare Vite plugin v2 replaced Wrangler. Read
+> `cloudflare.config.ts` where this plan says `wrangler.jsonc`, `workersDev` for `workers_dev`,
+> `domains: ["patrikiden.se"]` for `routes`, and `cf auth login` for `wrangler login`. Build output
+> is in `.cloudflare/output`.
+
 **Spec:** `docs/superpowers/specs/2026-12-26-portfolio-architecture-design.md`, build order step 1
 
 ## Global Constraints
