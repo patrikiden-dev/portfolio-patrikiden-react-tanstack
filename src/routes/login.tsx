@@ -1,0 +1,90 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useState } from 'react'
+
+import { authClient } from '@/lib/auth/auth-client'
+
+function LoginPage() {
+    const navigate = useNavigate()
+
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [error, setError] = useState<string | null>(null)
+    const [isLoading, setIsLoading] = useState(false)
+
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault()
+
+        setError(null)
+        setIsLoading(true)
+
+        try {
+            await authClient.signIn.email({
+                email,
+                password,
+            })
+
+            await navigate({
+                to: '/admin',
+            })
+        } catch {
+            setError('Invalid email or password.')
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+    return (
+        <main className="flex min-h-screen items-center justify-center p-4">
+            <form
+                onSubmit={handleSubmit}
+                className="w-full max-w-sm space-y-4"
+            >
+                <div>
+                    <h1 className="text-2xl font-bold">
+                        Admin login
+                    </h1>
+
+                    <p className="text-sm text-muted-foreground">
+                        Sign in to manage your portfolio.
+                    </p>
+                </div>
+
+                <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email"
+                    required
+                    className="w-full rounded-md border p-2"
+                />
+
+                <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Password"
+                    required
+                    className="w-full rounded-md border p-2"
+                />
+
+                {error && (
+                    <p className="text-sm text-destructive">
+                        {error}
+                    </p>
+                )}
+
+                <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full rounded-md bg-primary p-2 text-primary-foreground disabled:opacity-50"
+                >
+                    {isLoading ? 'Signing in...' : 'Sign in'}
+                </button>
+            </form>
+        </main>
+    )
+}
+
+export const Route = createFileRoute('/login')({
+    component: LoginPage,
+})
